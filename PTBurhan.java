@@ -47,7 +47,7 @@ public class PTBurhan {
         }
     }
 
-    // Assign paket ke kurir
+    // Assign paket ke kurir (Task 5: menggunakan nama kurir dan nomor tracking)
     public void assignPaketKeKurir(Scanner scanner) {
         if (listKurir.isEmpty()) {
             System.out.println("Belum ada kurir di sistem!");
@@ -58,46 +58,49 @@ public class PTBurhan {
             return;
         }
 
-        System.out.println("=== Daftar Kurir ===");
-        for (int i = 0; i < listKurir.size(); i++) {
-            System.out.println((i + 1) + ". " + listKurir.get(i).getNamaKurir());
-        }
-        System.out.print("Pilih kurir (nomor): ");
-        int kurirIndex = scanner.nextInt() - 1;
-        scanner.nextLine();
+        System.out.print("Masukkan nama kurir: ");
+        String namaKurir = scanner.nextLine();
 
-        if (kurirIndex < 0 || kurirIndex >= listKurir.size()) {
-            System.out.println("Kurir tidak valid!");
-            return;
-        }
-
-        System.out.println("=== Daftar Paket yang Menunggu ===");
-        ArrayList<Paket> paketMenunggu = new ArrayList<>();
-        for (Paket p : listPaket) {
-            if (p.getStatus().equals("Menunggu Kurir")) {
-                paketMenunggu.add(p);
+        // Cari kurir berdasarkan nama
+        Kurir kurirDipilih = null;
+        for (Kurir k : listKurir) {
+            if (k.getNamaKurir().equalsIgnoreCase(namaKurir)) {
+                kurirDipilih = k;
+                break;
             }
         }
 
-        if (paketMenunggu.isEmpty()) {
-            System.out.println("Tidak ada paket yang menunggu!");
+        if (kurirDipilih == null) {
+            System.out.println("Kurir dengan nama " + namaKurir + " tidak ditemukan!");
             return;
         }
 
-        for (int i = 0; i < paketMenunggu.size(); i++) {
-            System.out.println((i + 1) + ". " + paketMenunggu.get(i).getNamaPenerima() + 
-                             " (" + paketMenunggu.get(i).getMetodePengiriman() + ")");
-        }
-        System.out.print("Pilih paket (nomor): ");
-        int paketIndex = scanner.nextInt() - 1;
-        scanner.nextLine();
+        System.out.print("Masukkan nomor tracking: ");
+        String noTracking = scanner.nextLine();
 
-        if (paketIndex < 0 || paketIndex >= paketMenunggu.size()) {
-            System.out.println("Paket tidak valid!");
+        // Cari paket berdasarkan nomor tracking
+        Paket paketDipilih = null;
+        for (Paket p : listPaket) {
+            if (p.getNoTracking().equals(noTracking)) {
+                paketDipilih = p;
+                break;
+            }
+        }
+
+        if (paketDipilih == null) {
+            System.out.println("Paket dengan nomor tracking " + noTracking + " tidak ditemukan!");
             return;
         }
 
-        listKurir.get(kurirIndex).addJob(paketMenunggu.get(paketIndex));
+        // Cek apakah kurir sudah penuh
+        if (kurirDipilih.getCountPaket() >= kurirDipilih.getKapasitas()) {
+            System.out.println("Kapasitas kurir " + namaKurir + " sudah penuh");
+            System.out.println("Paket telah diambil oleh kurir lain!");
+            return;
+        }
+
+        // Assign paket ke kurir
+        kurirDipilih.addJob(paketDipilih);
     }
 
     // Menyelesaikan paket

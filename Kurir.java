@@ -60,47 +60,4 @@ public class Kurir {
             listPaket[i].detailPaket();
         }
     }
-
-    // Task 3: Menyelesaikan paket dan mengubah status menjadi "Diterima"
-    // serta menambahkan gajiPokok dari fee paket
-    public void menyelesaikanPaket(Paket paket) {
-        boolean found = false;
-        for (int i = 0; i < countPaket; i++) {
-            if (listPaket[i] == paket) {
-                found = true;
-                break;
-            }
-        }
-
-        if (found) {
-            paket.ubahStatus("Diterima");
-            this.gajiPokok += paket.getFee();
-        }
-    }
-
-    // Task 3: Menyelesaikan paket berdasarkan nomor tracking
-    // Menampilkan pesan jika paket ditemukan atau tidak
-    public void paketDiterima(String noTracking) {
-        boolean found = false;
-        Paket paketDitemukan = null;
-
-        for (int i = 0; i < countPaket; i++) {
-            if (listPaket[i].getNoTracking().equals(noTracking)) {
-                found = true;
-                paketDitemukan = listPaket[i];
-                break;
-            }
-        }
-
-        if (found) {
-            System.out.println("Paket dengan nomor tracking:");
-            System.out.println("=> " + noTracking + " sudah diterima");
-            menyelesaikanPaket(paketDitemukan);
-        } else {
-            System.out.println("Paket tidak ditemukan!");
-            System.out.println("Paket dengan nomor tracking:");
-            System.out.println("=> " + noTracking + " sudah diterima");
-        }
-        System.out.println();
-    }
 }

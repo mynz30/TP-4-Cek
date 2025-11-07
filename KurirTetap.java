@@ -3,6 +3,7 @@ public class KurirTetap extends Kurir {
         super(nama, kapasitas);
     }
 
+    // Task 5: Gaji berdasarkan tipe paket
     @Override
     public void hitungGaji(Paket p) {
         if (p instanceof PaketSameDay) {
