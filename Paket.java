@@ -16,28 +16,15 @@ public class Paket {
     }
 
     // Getter dan Setter
-    public String getNoTracking() { 
-        return noTracking; 
-    }
-    public String getNamaPenerima() { 
-        return namaPenerima; 
-    }
-    public String getMetodePengiriman() { 
-        return metodePengiriman; 
-    }
-    public String getStatus() { 
-        return status; 
-    }
-    public double getFee() { 
-        return fee; 
-    }
-    public int getEta() { 
-        return eta; 
-    }
+    public String getNoTracking() { return noTracking; }
+    public String getNamaPenerima() { return namaPenerima; }
+    public String getMetodePengiriman() { return metodePengiriman; }
+    public String getStatus() { return status; }
+    public double getFee() { return fee; }
+    public int getEta() { return eta; }
 
     public void setStatus(String status) { this.status = status; }
 
-    // Method untuk mengubah status saat diambil
     public void ubahStatus(String newStatus) {
         this.status = newStatus;
     }

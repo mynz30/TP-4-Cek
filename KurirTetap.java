@@ -3,8 +3,12 @@ public class KurirTetap extends Kurir {
         super(nama, kapasitas);
     }
 
-    // Kurir tetap mendapat bonus 75% dari gaji pokok
-    public void hitungGaji() {
-        this.gajiPokok += this.gajiPokok * 0.75;
+    @Override
+    public void hitungGaji(Paket p) {
+        if (p instanceof PaketSameDay) {
+            gajiPokok += 27000;
+        } else if (p instanceof PaketNextDay) {
+            gajiPokok += 25500;
+        }
     }
 }

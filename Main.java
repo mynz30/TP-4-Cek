@@ -4,9 +4,11 @@ public class Main {
         Paket nextDay = new PaketNextDay("Test2");
         Paket newPaket = new PaketNextDay("Test3");
 
-        sameDay.detailPaket();
-        nextDay.detailPaket();
-        newPaket.detailPaket();
+        String[] listNoTracking = {
+            sameDay.getNoTracking(),
+            nextDay.getNoTracking(),
+            newPaket.getNoTracking()
+        };
 
         Kurir tetap = new KurirTetap("Bonita", 2);
         Kurir freelance = new KurirFreelance("Sofita", 1);
@@ -19,9 +21,18 @@ public class Main {
         tetap.detailKurir();
         freelance.detailKurir();
 
-        sameDay.detailPaket();
-        nextDay.detailPaket();
-        newPaket.detailPaket();
+        tetap.addJob(newPaket);
+
+        tetap.printListPaket();
+        freelance.printListPaket();
+
+        tetap.paketDiterima(listNoTracking[0]);
+        tetap.paketDiterima(listNoTracking[1]);
+        tetap.paketDiterima(listNoTracking[2]);
+        freelance.paketDiterima(listNoTracking[2]);
+        freelance.paketDiterima(listNoTracking[0]);
+
+        tetap.detailKurir();
+        freelance.detailKurir();
     }
 }
-
